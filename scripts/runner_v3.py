@@ -395,6 +395,8 @@ def create_analog_matrices(wb, results):
             specs = item.get('specs', {})
             if specs and isinstance(specs, dict):
                 for param, value in specs.items():
+                    if param.startswith('analog_') or param.startswith('alt_'):
+                        continue  # Skip prefixed keys — they are handled via their base param
                     analog_val = specs.get(f"analog_{param}", value)
                     match = '✅ Совпадает' if str(value).lower() == str(analog_val).lower() else '⚠️ Проверить'
                     data_rows.append([param, value, analog_val, match, '—'])
@@ -506,13 +508,15 @@ def create_analog_matrices(wb, results):
                  'Та же марка, другая модель'],
             ]
             
-            # Add spec rows if available
-            alt_specs = item.get('alt_specs', {})
-            if alt_specs and isinstance(alt_specs, dict):
-                for param, value in alt_specs.items():
-                    original_val = item.get('specs', {}).get(param, '—') if item.get('specs') else '—'
-                    match = '✅ Совпадает' if str(original_val).lower() == str(value).lower() else '⚠️ Отличается'
-                    data_rows.append([param, original_val, value, match, '—'])
+            # Add spec rows if available (unified format: specs dict with alt_* prefixed keys)
+            specs = item.get('specs', {})
+            if specs and isinstance(specs, dict):
+                for param, value in specs.items():
+                    if param.startswith('analog_') or param.startswith('alt_'):
+                        continue  # Skip prefixed keys
+                    alt_val = specs.get(f"alt_{param}", value)
+                    match = '✅ Совпадает' if str(value).lower() == str(alt_val).lower() else '⚠️ Отличается'
+                    data_rows.append([param, value, alt_val, match, '—'])
             
             # Fallback minimal spec rows
             if len(data_rows) < 3:
