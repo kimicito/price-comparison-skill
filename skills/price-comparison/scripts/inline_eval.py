@@ -316,7 +316,7 @@ def _is_clickable_url(url):
 
 
 def check_price_fallback_action(item):
-    """v7.8: если цена отсутствует, но есть кликабельный URL — в комментарии должен быть email поставщика.
+    """v7.9: если цена отсутствует, но есть кликабельный URL — в комментарии должен быть email поставщика.
 
     Returns: (errors, warnings)
     """
@@ -477,7 +477,7 @@ def inline_eval_item(item):
     if not ok:
         errors.append(f"Дублирование: {msg}")
     
-    # v7.8: email-fallback при отсутствии цены
+    # v7.9: email-fallback при отсутствии цены
     e, w = check_price_fallback_action(item)
     errors.extend(e)
     warnings.extend(w)

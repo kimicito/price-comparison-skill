@@ -1,4 +1,4 @@
-# Price Comparison Skill v7.8
+# Price Comparison Skill v7.9
 
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Skill-blue)](https://openclaw.ai)
 [![Version](https://img.shields.io/badge/version-7.8-green)](SKILL.md)
@@ -29,7 +29,7 @@ Skill для поиска и сравнения цен на материалы �
 | **Аналог др. марки** | Другой бренд | 5 мин | «—» (прочерк) |
 | **Аналог той же марки** | Тот же бренд | 10 мин | «—» (прочерк) |
 
-## Возможности v7.8
+## Возможности v7.9
 
 - ✅ **Кликабельные цены** — каждая цена = гиперссылка на товар
 - ✅ **37 проверок eval** — 15 FAIL + 22 WARN (anti-hallucination + brand verification + email-fallback)
@@ -40,7 +40,7 @@ Skill для поиска и сравнения цен на материалы �
 - ✅ **Нормализованный JSON вход** — агент принимает `{"description", "article", "brand", "qty", "unit"}`
 - ✅ **Единый формат specs** — `specs` dict с `analog_*` и `alt_*` префиксами для матриц сравнения
 
-## Пример JSON с specs (единый формат v7.8)
+## Пример JSON с specs (единый формат v7.9)
 
 ```json
 {
@@ -119,7 +119,7 @@ price-comparison-skill/
 
 ## Версии
 
-- **v7.8** — Email-fallback: при отсутствии цены агент ищет контактный email поставщика и добавляет его в комментарий (WARN-проверки в eval.py и inline_eval.py)
+- **v7.9** — Email-fallback: при отсутствии цены агент ищет контактный email поставщика и добавляет его в комментарий (WARN-проверки в eval.py и inline_eval.py)
 - **v7.7** — URL validation + fallback prices + matrix sheets
 - **v7.3** — Anti-hallucination eval checks
 - **v7.0** — Formula 2+1+1 + Clickable Links + Full Design

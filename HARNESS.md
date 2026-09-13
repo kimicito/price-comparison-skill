@@ -1,4 +1,4 @@
-# HARNESS.md — Price Comparison Skill v7.5.6
+# HARNESS.md — Price Comparison Skill v7.9
 
 ## Назначение
 
