@@ -236,6 +236,13 @@ def check_price_sanity(price, reference_price=None, max_deviation=10.0):
     if price is None:
         return True, None
     
+    # Допустимые строковые значения (fallback при отсутствии цены)
+    if isinstance(price, str):
+        price_str = price.strip()
+        if price_str in {"Цена не указана", "Не найдена", "Не найдена за 10 мин", "Не найдена за 10 минут"}:
+            return True, None  # Валидный fallback, не ошибка
+        return False, f"Цена не числовая: {price}"
+    
     if not isinstance(price, (int, float)):
         return False, f"Цена не числовая: {price}"
     
