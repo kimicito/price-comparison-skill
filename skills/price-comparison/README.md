@@ -1,7 +1,7 @@
-# Price Comparison Skill v7.9
+# Price Comparison Skill v7.9.1
 
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Skill-blue)](https://openclaw.ai)
-[![Version](https://img.shields.io/badge/version-7.8-green)](SKILL.md)
+[![Version](https://img.shields.io/badge/version-7.9.1-green)](SKILL.md)
 
 Skill для поиска и сравнения цен на материалы и оборудование. Работает с Excel-таблицами, ищет по B2B-каталогам и маркетплейсам, записывает 2 цены + аналоги.
 
@@ -29,7 +29,7 @@ Skill для поиска и сравнения цен на материалы �
 | **Аналог др. марки** | Другой бренд | 5 мин | «—» (прочерк) |
 | **Аналог той же марки** | Тот же бренд | 10 мин | «—» (прочерк) |
 
-## Возможности v7.9
+## Возможности v7.9.1
 
 - ✅ **Кликабельные цены** — каждая цена = гиперссылка на товар
 - ✅ **37 проверок eval** — 15 FAIL + 22 WARN (anti-hallucination + brand verification + email-fallback)
@@ -39,8 +39,9 @@ Skill для поиска и сравнения цен на материалы �
 - ✅ **Email-fallback** — если цены нет, агент ищет email поставщика и добавляет в комментарий
 - ✅ **Нормализованный JSON вход** — агент принимает `{"description", "article", "brand", "qty", "unit"}`
 - ✅ **Единый формат specs** — `specs` dict с `analog_*` и `alt_*` префиксами для матриц сравнения
+- ✅ **Интеграция с pricewize.ru** — приём заявок через agent API, отправка результата через `agent.uploadResult` (docs/pricewize-agent.md)
 
-## Пример JSON с specs (единый формат v7.9)
+## Пример JSON с specs (единый формат v7.9.1)
 
 ```json
 {
