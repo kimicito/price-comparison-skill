@@ -101,7 +101,7 @@ def extract_brand(name, supplier=None, url=None):
     return None
 
 
-def check_analog_brand(original_name, analog_brand_name, original_supplier=None, original_url=None, analog_url=None):
+def check_analog_brand(original_name, analog_brand_name, original_supplier=None, original_url=None, analog_url=None, original_brand=None):
     """Проверка, что аналог другой марки — действительно ДРУГОЙ бренд.
     
     Returns: (ok, level, msg, is_same_brand)
@@ -113,8 +113,8 @@ def check_analog_brand(original_name, analog_brand_name, original_supplier=None,
     if not original_name or not analog_brand_name:
         return True, None, None, False
     
-    original_brand = extract_brand(original_name, original_supplier, original_url)
-    analog_brand = extract_brand(analog_brand_name, None, analog_url)
+    original_brand = (original_brand or extract_brand(original_name, original_supplier, original_url) or '').lower()
+    analog_brand = (extract_brand(analog_brand_name, None, analog_url) or '').lower()
     
     if not original_brand or not analog_brand:
         return True, 'WARN', f"Не удалось определить бренд (оригинал: '{original_brand}', аналог: '{analog_brand}') — проверить вручную", False
@@ -147,7 +147,7 @@ def check_analog_brand(original_name, analog_brand_name, original_supplier=None,
     return True, None, None, False
 
 
-def check_alt_brand(original_name, alt_brand_name, original_supplier=None, original_url=None):
+def check_alt_brand(original_name, alt_brand_name, original_supplier=None, original_url=None, original_brand=None):
     """Проверка, что альтернатива той же марки — действительно ТОТ ЖЕ бренд.
     
     Returns: (ok, level, msg, is_same_brand)
@@ -155,8 +155,8 @@ def check_alt_brand(original_name, alt_brand_name, original_supplier=None, origi
     if not original_name or not alt_brand_name:
         return True, None, None, False
     
-    original_brand = extract_brand(original_name, original_supplier, original_url)
-    alt_brand = extract_brand(alt_brand_name)
+    original_brand = (original_brand or extract_brand(original_name, original_supplier, original_url) or '').lower()
+    alt_brand = (extract_brand(alt_brand_name) or '').lower()
     
     if not original_brand or not alt_brand:
         return True, 'WARN', f"Не удалось определить бренд для проверки альтернативы", False
@@ -442,7 +442,8 @@ def inline_eval_item(item):
     # Проверка бренда аналога (другой марки)
     ok, level, msg, is_same = check_analog_brand(
         item.get('name'), item.get('analog_brand'),
-        item.get('supplier1'), item.get('url1'), item.get('analog_url')
+        item.get('supplier1'), item.get('url1'), item.get('analog_url'),
+        item.get('brand')
     )
     if msg:
         if level == 'FAIL':
@@ -453,7 +454,8 @@ def inline_eval_item(item):
     # Проверка бренда альтернативы (той же марки)
     ok, level, msg, is_same = check_alt_brand(
         item.get('name'), item.get('alt_brand'),
-        item.get('supplier1'), item.get('url1')
+        item.get('supplier1'), item.get('url1'),
+        item.get('brand')
     )
     if msg:
         if level == 'FAIL':
